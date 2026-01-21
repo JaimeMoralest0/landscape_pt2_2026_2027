@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg
+PUBLIC "-//W3C//DTD SVG 1.1//EN"
+       "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg viewBox="449 173 891 372" width="442px" height="199px" xmlns="http://www.w3.org/2000/svg" version="1.1">
+   <line x1="555" y1="347" x2="565" y2="347" style="stroke:#cb0;stroke-width:1;"/>
+   <line x1="775" y1="218" x2="785" y2="218" style="stroke:#cb0;stroke-width:1;"/>
+   <line x1="565" y1="347" x2="775" y2="218" style="stroke:#cb0;stroke-width:1;"/>
+   <line x1="562.5" y1="347" x2="558.96446609407" y2="350.53553390593" style="stroke:#cb0;stroke-width:2;"/>
+   <line x1="562.5" y1="347" x2="558.96446609407" y2="343.46446609407" style="stroke:#cb0;stroke-width:2;"/>
+   <line x1="780" y1="218" x2="776.46446609407" y2="221.53553390593" style="stroke:#cb0;stroke-width:2;"/>
+   <line x1="780" y1="218" x2="776.46446609407" y2="214.46446609407" style="stroke:#cb0;stroke-width:2;"/>
+   <rect width="91" height="20" x="464" y="257" style="fill:#007;stroke:black;"/>
+   <text width="91" height="20" x="469" y="271" style="fill:#fff;" font-family="Arial" font-size="16px"> peliculas</text>
+   <rect width="91" height="20" x="464" y="277" style="fill:#aea;stroke:black;"/>
+   <text width="91" height="20" x="469" y="291" style="fill:black;" font-family="Arial" font-size="16px">id</text>
+   <rect width="91" height="20" x="464" y="297" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="469" y="311" style="fill:black;" font-family="Arial" font-size="16px">nombre</text>
+   <rect width="91" height="20" x="464" y="317" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="469" y="331" style="fill:black;" font-family="Arial" font-size="16px">descripcion</text>
+   <rect width="91" height="20" x="464" y="337" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="469" y="351" style="fill:black;" font-family="Arial" font-size="16px">saga_id</text>
+   <rect width="91" height="20" x="785" y="188" style="fill:#007;stroke:black;"/>
+   <text width="91" height="20" x="790" y="202" style="fill:#fff;" font-family="Arial" font-size="16px"> sagas</text>
+   <rect width="91" height="20" x="785" y="208" style="fill:#aea;stroke:black;"/>
+   <text width="91" height="20" x="790" y="222" style="fill:black;" font-family="Arial" font-size="16px">id</text>
+   <rect width="91" height="20" x="785" y="228" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="790" y="242" style="fill:black;" font-family="Arial" font-size="16px">nombre</text>
+   <rect width="91" height="20" x="785" y="248" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="790" y="262" style="fill:black;" font-family="Arial" font-size="16px">genero</text>
+   <rect width="91" height="20" x="785" y="268" style="fill:none;stroke:black;"/>
+   <text width="91" height="20" x="790" y="282" style="fill:black;" font-family="Arial" font-size="16px">descripcion</text>
+</svg>

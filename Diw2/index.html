@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gestión de Sagas y Películas</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <style>
+      body {
+        margin-left: 10px;
+      }
+
+      #formularios {
+        margin-top: 60px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="contenedorToast" style="position: fixed; top: 20px; right: 20px; z-index: 9999;"></div>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"
+          ><i class="bi bi-film"></i> Sagas y Películas</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Sagas</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuAltaSaga"
+                    >Alta de saga</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuBuscarSaga"
+                    >Buscar saga</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuListadoSagas"
+                    >Listado de sagas</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuListadoSagasGenero"
+                    >Listado de sagas por género</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Películas</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuAltaPelicula"
+                    >Alta de película</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuBuscarPelicula"
+                    >Buscar película</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" id="mnuListadoPeliculas"
+                    >Listado de películas</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="#"
+                    id="mnuListadoPeliculasPorSaga"
+                    >Listado de películas por saga</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" id="formularios">
+      <div class="row">
+        <form id="frmAltaSaga" class="d-none">
+          <h4>Alta de Saga</h4>
+          <input
+            type="text"
+            id="txtNombreSaga"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <input
+            type="text"
+            id="txtGeneroSaga"
+            class="form-control mb-2"
+            placeholder="Género"
+          />
+          <input
+            type="text"
+            id="txtDescripcionSaga"
+            class="form-control mb-2"
+            placeholder="Descripción"
+          />
+          <button class="btn btn-primary" id="btnAceptarAltaSaga">
+            Aceptar
+          </button>
+        </form>
+
+        <form id="frmBuscarSaga" class="d-none">
+          <h4>Buscar Saga</h4>
+          <input
+            type="text"
+            id="txtBuscarNombreSaga"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <button class="btn btn-primary" id="btnBuscarSaga">Buscar</button>
+        </form>
+
+        <form id="frmModificarSaga" class="d-none">
+          <h4>Modificar Saga</h4>
+          <input
+            type="number"
+            id="txtIdSagaMod"
+            class="form-control mb-2"
+            placeholder="ID (solo lectura)"
+            disabled
+          />
+          <input
+            type="text"
+            id="txtNombreSagaMod"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <input
+            type="text"
+            id="txtGeneroSagaMod"
+            class="form-control mb-2"
+            placeholder="Género"
+          />
+          <input
+            type="text"
+            id="txtDescripcionSagaMod"
+            class="form-control mb-2"
+            placeholder="Descripción"
+          />
+          <button class="btn btn-warning" id="btnModificarSaga">
+            Modificar
+          </button>
+        </form>
+
+        <form id="frmListadoSagas" class="d-none">
+          <h4>Listado de Sagas</h4>
+          <button class="btn btn-info" id="btnListarSagas">
+            Mostrar todas
+          </button>
+        </form>
+
+        <form id="frmListadoSagasGenero" class="d-none">
+          <h4>Listado de Sagas por Género</h4>
+          <input
+            type="text"
+            id="txtGeneroFiltroSaga"
+            class="form-control mb-2"
+            placeholder="Introduce el género"
+          />
+          <button class="btn btn-info" id="btnListarSagasGenero">
+            Buscar por género
+          </button>
+        </form>
+
+        <form id="frmAltaPelicula" class="d-none">
+          <h4>Alta de Película</h4>
+          <input
+            type="text"
+            id="txtNombrePelicula"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <input
+            type="text"
+            id="txtDescripcionPelicula"
+            class="form-control mb-2"
+            placeholder="Descripción"
+          />
+          <select class="form-select mb-2" id="lstSagasPelicula">
+            <option value="">Saga asociada</option>
+          </select>
+          <button class="btn btn-primary" id="btnAceptarAltaPelicula">
+            Aceptar
+          </button>
+        </form>
+
+        <form id="frmBuscarPelicula" class="d-none">
+          <h4>Buscar Película</h4>
+          <input
+            type="text"
+            id="txtBuscarNombrePelicula"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <button class="btn btn-primary" id="btnBuscarPelicula">Buscar</button>
+        </form>
+
+        <form id="frmModificarPelicula" class="d-none">
+          <h4>Modificar Película</h4>
+          <input type="hidden" id="txtIdPeliculaMod" />
+          <input
+            type="number"
+            id="txtIdPeliculaModVisible"
+            class="form-control mb-2"
+            readonly
+          />
+          <input
+            type="text"
+            id="txtNombrePeliculaMod"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <input
+            type="text"
+            id="txtDescripcionPeliculaMod"
+            class="form-control mb-2"
+            placeholder="Descripción"
+          />
+          <select class="form-select mb-2" id="lstSagasPeliculaMod">
+            <option value="">Saga asociada</option>
+          </select>
+          <button class="btn btn-warning" id="btnModificarPelicula">
+            Modificar
+          </button>
+        </form>
+
+        <form id="frmEliminarPelicula" class="d-none">
+          <h4>Eliminar Película</h4>
+          <input
+            type="text"
+            id="txtNombreEliminarPelicula"
+            class="form-control mb-2"
+            placeholder="Nombre"
+          />
+          <button class="btn btn-danger" id="btnEliminarPelicula">
+            Eliminar
+          </button>
+        </form>
+
+        <form id="frmListadoPeliculas" class="d-none">
+          <h4>Listado de Películas</h4>
+          <button class="btn btn-info" id="btnListarPeliculas">
+            Mostrar todas
+          </button>
+        </form>
+
+        <form id="frmPeliculasPorSaga" class="d-none">
+          <h4>Listado de Películas por Saga</h4>
+          <select id="lstSagasFiltro" class="form-select mb-2">
+            <option value="">-- Selecciona una saga --</option>
+          </select>
+          <button class="btn btn-info" id="btnFiltrarPeliculasPorSaga">
+            Buscar
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container" id="resultadoBusqueda"></div>
+    <div class="container" id="listados"></div>
+
+    <script src="js/ajax.js"></script>
+    <script src="js/objetos.js"></script>
+    <script src="js/codigo.js"></script>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+      <div
+        id="liveToast"
+        class="toast align-items-center text-white bg-primary border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="toast-body">¡Operación exitosa!</div>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
